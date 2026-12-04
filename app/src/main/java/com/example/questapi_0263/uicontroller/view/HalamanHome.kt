@@ -1,10 +1,10 @@
 ﻿package com.example.questapi_0263.uicontroller.view
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -94,8 +94,9 @@ fun HomeStatus(
                     Text(text = stringResource(R.string.deskripsi_no_item))
                 }
             } else {
-                ListSiswa(
-                    listSiswa = statusUiSiswa.siswa,
+                DaftarSiswa(
+                    itemSiswa = statusUiSiswa.siswa,
+                    onSiswaClick = {},
                     modifier = modifier.fillMaxWidth()
                 )
             }
@@ -134,6 +135,24 @@ fun ErrorScreen(retryAction: () -> Unit, modifier: Modifier = Modifier) {
 }
 
 @Composable
+fun DaftarSiswa(
+    itemSiswa: List<DataSiswa>,
+    onSiswaClick: (DataSiswa) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    LazyColumn(modifier = modifier) {
+        items(items = itemSiswa, key = { it.id }) { person ->
+            ItemSiswa(
+                siswa = person,
+                modifier = Modifier
+                    .padding(dimensionResource(id = R.dimen.padding_small))
+                    .clickable { onSiswaClick(person) }
+            )
+        }
+    }
+}
+
+@Composable
 fun ItemSiswa(
     siswa: DataSiswa,
     modifier: Modifier = Modifier
@@ -167,25 +186,6 @@ fun ItemSiswa(
             Text(
                 text = siswa.alamat,
                 style = MaterialTheme.typography.titleMedium
-            )
-        }
-    }
-}
-
-@Composable
-fun ListSiswa(
-    listSiswa: List<DataSiswa>,
-    modifier: Modifier = Modifier
-) {
-    LazyColumn(
-        modifier = modifier,
-        contentPadding = PaddingValues(dimensionResource(id = R.dimen.padding_medium)),
-        verticalArrangement = Arrangement.spacedBy(dimensionResource(id = R.dimen.padding_medium))
-    ) {
-        items(listSiswa) { siswa ->
-            ItemSiswa(
-                siswa = siswa,
-                modifier = Modifier.fillMaxWidth()
             )
         }
     }
