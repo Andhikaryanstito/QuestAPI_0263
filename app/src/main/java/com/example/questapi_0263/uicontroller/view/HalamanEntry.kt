@@ -24,11 +24,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.questapi_0263.R
+import com.example.questapi_0263.modeldata.DetailSiswa
+import com.example.questapi_0263.modeldata.UIStateSiswa
 import com.example.questapi_0263.uicontroller.route.DestinasiEntry
-import com.example.questapi_0263.uicontroller.viewmodel.DetailSiswa
 import com.example.questapi_0263.uicontroller.viewmodel.EntryViewModel
 import com.example.questapi_0263.uicontroller.viewmodel.PenyediaViewModel
-import com.example.questapi_0263.uicontroller.viewmodel.UIStateSiswa
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -109,7 +109,7 @@ fun FormTambahSiswa(
         OutlinedTextField(
             value = detailSiswa.nama,
             onValueChange = { onValueChange(detailSiswa.copy(nama = it)) },
-            label = { Text(stringResource(R.string.name)) },
+            label = { Text(stringResource(R.string.nama)) },
             modifier = Modifier.fillMaxWidth(),
             enabled = enabled,
             singleLine = true
@@ -126,7 +126,7 @@ fun FormTambahSiswa(
             value = detailSiswa.telpon,
             onValueChange = { onValueChange(detailSiswa.copy(telpon = it)) },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-            label = { Text(stringResource(R.string.telpon)) },
+            label = { Text(text = stringResource(R.string.telpon)) },
             modifier = Modifier.fillMaxWidth(),
             enabled = enabled,
             singleLine = true
@@ -138,8 +138,8 @@ fun FormTambahSiswa(
             )
         }
         HorizontalDivider(
-            modifier = Modifier.padding(bottom = dimensionResource(id = R.dimen.padding_medium)),
             thickness = dimensionResource(R.dimen.padding_small),
+            modifier = Modifier.padding(bottom = dimensionResource(id = R.dimen.padding_medium)),
             color = MaterialTheme.colorScheme.primaryContainer
         )
     }
