@@ -9,9 +9,11 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.questapi_0263.uicontroller.route.DestinasiDetail
+import com.example.questapi_0263.uicontroller.route.DestinasiEdit
 import com.example.questapi_0263.uicontroller.route.DestinasiEntry
 import com.example.questapi_0263.uicontroller.route.DestinasiHome
 import com.example.questapi_0263.uicontroller.view.DetailsSiswaScreen
+import com.example.questapi_0263.uicontroller.view.EditSiswaScreen
 import com.example.questapi_0263.uicontroller.view.EntrySiswaScreen
 import com.example.questapi_0263.uicontroller.view.HomeScreen
 
@@ -48,8 +50,19 @@ fun HostNavigasi(
             })
         ) {
             DetailsSiswaScreen(
-                navigateToEditItem = {},
+                navigateToEditItem = { navController.navigate("${DestinasiEdit.route}/$it") },
                 navigateBack = { navController.navigate(DestinasiHome.route) }
+            )
+        }
+        composable(
+            DestinasiEdit.routeWithArgs,
+            arguments = listOf(navArgument(DestinasiEdit.itemIdArg) {
+                type = NavType.IntType
+            })
+        ) {
+            EditSiswaScreen(
+                navigateBack = { navController.navigate(DestinasiHome.route) },
+                onNavigateUp = { navController.navigateUp() }
             )
         }
     }
